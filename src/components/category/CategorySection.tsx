@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   View,
@@ -14,13 +15,17 @@ import Animated, {
   withSpring,
 } from "react-native-reanimated";
 
-import { router } from "expo-router";
 import { wallpaperCategory } from "@/assets/script/wallpaperAssets";
-// import { wallpaperCategory } from "@/src/constants/wallpaper-category";
+import { theme } from "@/src/theme";
+// import { theme } from "@/theme";
 
 type Category = (typeof wallpaperCategory)[keyof typeof wallpaperCategory];
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+const { colors, spacing, radius, font } = theme;
+export const PAGE_GRADIENT = ["#FCEAF1", "#FFF8FA", "transparent"] as const;
+
 
 function CategoryCard({ item }: { item: Category }) {
   const scale = useSharedValue(1);
@@ -35,12 +40,12 @@ function CategoryCard({ item }: { item: Category }) {
   }));
 
   const handlePressIn = () => {
-    scale.value = withSpring(0.95, {
+    scale.value = withSpring(0.96, {
       damping: 12,
       stiffness: 180,
     });
 
-    imageScale.value = withSpring(1.12, {
+    imageScale.value = withSpring(1.1, {
       damping: 14,
       stiffness: 120,
     });
@@ -59,10 +64,7 @@ function CategoryCard({ item }: { item: Category }) {
   };
 
   const handlePress = () => {
-    // router.push({
-    // //   pathname: "/category/[category]",
-    //   params: { category: item.key },
-    // });
+    // Add category navigation here when needed.
   };
 
   return (
@@ -73,23 +75,23 @@ function CategoryCard({ item }: { item: Category }) {
       style={[styles.card, cardAnimatedStyle]}
     >
       <Animated.View style={[styles.imageContainer, imageAnimatedStyle]}>
-        {/* <Image
-          source={{ uri: item.url }}
+        <Image
+          source={item.url}
           style={styles.image}
           resizeMode="cover"
-        /> */}
-          <Image
-                  source={item.url}
-                  style={styles.image}
-                  resizeMode="cover"
-                />
+        />
       </Animated.View>
 
       <View style={styles.overlay} />
 
       <View style={styles.cardContent}>
-        <Text style={styles.categoryTitle}>{item.title}</Text>
-        <Text style={styles.categorySubtitle}>Explore collection</Text>
+        <Text style={styles.categoryTitle}>
+          {item.title}
+        </Text>
+
+        <Text style={styles.categorySubtitle}>
+          Explore collection
+        </Text>
       </View>
     </AnimatedPressable>
   );
@@ -100,13 +102,15 @@ export default function CategorySection() {
 
   return (
     <View style={styles.container}>
+        
       <View style={styles.header}>
-        <View>
-          <Text style={styles.heading}>Explore Categories</Text>
-          <Text style={styles.description}>
-            Find wallpapers that match your mood
-          </Text>
-        </View>
+        <Text style={styles.heading}>
+          Explore Categories
+        </Text>
+
+        <Text style={styles.description}>
+          Find wallpapers that match your mood
+        </Text>
       </View>
 
       <ScrollView
@@ -124,38 +128,38 @@ export default function CategorySection() {
 
 const styles = StyleSheet.create({
   container: {
-    // marginTop: 24,
+    marginTop: spacing.lg,
   },
 
   header: {
-    paddingHorizontal: 8*2,
-    // marginBottom: 16,
+    paddingHorizontal: spacing.lg,
+    marginBottom: spacing.md,
   },
 
   heading: {
-    color: "#F5F1E9",
-    fontSize: 20,
-    fontWeight: "700",
+    color: colors.onSurface,
+    fontSize: font.xl,
+    fontWeight: "800",
   },
 
   description: {
-    color: "#92908B",
-    fontSize: 12,
-    marginTop: 5,
+    color: colors.muted,
+    fontSize: font.sm,
+    marginTop: spacing.xs,
   },
 
   list: {
-    paddingHorizontal: 20,
-    paddingVertical: 4,
-    gap: 14,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    gap: spacing.md,
   },
 
   card: {
     width: 230,
     height: 145,
-    borderRadius: 22,
+    borderRadius: radius.lg,
     overflow: "hidden",
-    backgroundColor: "#292925",
+    backgroundColor: colors.surfaceTertiary,
   },
 
   imageContainer: {
@@ -169,24 +173,24 @@ const styles = StyleSheet.create({
 
   overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(0,0,0,0.32)",
+    backgroundColor: "rgba(45, 25, 35, 0.38)",
   },
 
   cardContent: {
     flex: 1,
     justifyContent: "flex-end",
-    padding: 16,
+    padding: spacing.lg,
   },
 
   categoryTitle: {
     color: "#FFFFFF",
-    fontSize: 19,
-    fontWeight: "700",
+    fontSize: font.lg + 2,
+    fontWeight: "800",
   },
 
   categorySubtitle: {
-    color: "rgba(255,255,255,0.75)",
-    fontSize: 11,
-    marginTop: 4,
+    color: "rgba(255,255,255,0.85)",
+    fontSize: font.sm - 1,
+    marginTop: spacing.xs,
   },
 });

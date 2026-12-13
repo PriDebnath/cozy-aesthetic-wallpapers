@@ -3,12 +3,12 @@ import { useEffect, useState } from "react";
 import {
   View,
   Text,
+  TextInput,
   StyleSheet,
   Modal,
   Pressable,
   ActivityIndicator,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import Animated, {
   useSharedValue,
@@ -16,12 +16,18 @@ import Animated, {
   withTiming,
   Easing,
 } from "react-native-reanimated";
+import {
+  Coins,
+  PlusCircle,
+  X,
+} from "lucide-react-native";
 
-import { useCoinStore } from "../store/coin.store";
+import { useCoinStore } from "../../store/coin.store";
+import { theme } from "../../theme";
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
-import { TextInput } from "react-native";
+const { colors, radius, spacing, font, shadow } = theme;
 
 export default function CoinHeader() {
   const coin = useCoinStore((state) => state.coin);
@@ -37,7 +43,7 @@ export default function CoinHeader() {
       duration: 800,
       easing: Easing.out(Easing.cubic),
     });
-  }, [coin]);
+  }, [coin, animatedCoin]);
 
   const animatedProps = useAnimatedProps(() => ({
     text: Math.round(animatedCoin.value).toString(),
@@ -48,9 +54,7 @@ export default function CoinHeader() {
     if (adding) return;
 
     setAdding(true);
-
     setCoin((Number(coin) + 10).toString());
-
     setAdding(false);
     setModalVisible(false);
   };
@@ -58,15 +62,7 @@ export default function CoinHeader() {
   return (
     <>
       <View style={styles.header}>
-       <View>
-           {/* <Text style={styles.headerSubtitle}>
-            YOUR COLLECTION
-          </Text>
-
-          <Text style={styles.headerTitle}>
-            Discover wallpapers
-          </Text>*/}
-        </View> 
+        <View />
 
         <Pressable
           onPress={() => setModalVisible(true)}
@@ -75,10 +71,10 @@ export default function CoinHeader() {
             pressed && styles.pressed,
           ]}
         >
-          <Ionicons
-            name="logo-bitcoin"
+          <Coins
             size={19}
-            color="#FFD76A"
+            color={colors.brandTextColor}
+            strokeWidth={2.2}
           />
 
           <AnimatedTextInput
@@ -88,10 +84,10 @@ export default function CoinHeader() {
             style={styles.coinText}
           />
 
-          <Ionicons
-            name="add-circle"
-            size={17}
-            color="#FFD76A"
+          <PlusCircle
+            size={18}
+            color={colors.brandTextColor}
+            strokeWidth={2}
           />
         </Pressable>
       </View>
@@ -116,18 +112,14 @@ export default function CoinHeader() {
               style={styles.closeButton}
               onPress={() => setModalVisible(false)}
             >
-              <Ionicons
-                name="close"
-                size={22}
-                color="#FFFFFF"
-              />
+              <X size={20} color={colors.onSurfaceSecondary} />
             </Pressable>
 
             <View style={styles.rewardIcon}>
-              <Ionicons
-                name="logo-bitcoin"
-                size={38}
-                color="#FFD76A"
+              <Coins
+                size={36}
+                color={colors.brand}
+                strokeWidth={2}
               />
             </View>
 
@@ -146,10 +138,9 @@ export default function CoinHeader() {
               </Text>
 
               <View style={styles.rewardAmount}>
-                <Ionicons
-                  name="logo-bitcoin"
-                  size={25}
-                  color="#FFD76A"
+                <Coins
+                  size={24}
+                  color={colors.brand}
                 />
 
                 <Text style={styles.rewardText}>
@@ -167,13 +158,12 @@ export default function CoinHeader() {
               ]}
             >
               {adding ? (
-                <ActivityIndicator color="#17120A" />
+                <ActivityIndicator color={colors.onBrandPrimary} />
               ) : (
                 <>
-                  <Ionicons
-                    name="add-circle-outline"
+                  <PlusCircle
                     size={20}
-                    color="#17120A"
+                    color={colors.onBrandPrimary}
                   />
 
                   <Text style={styles.addButtonText}>
@@ -195,44 +185,33 @@ export default function CoinHeader() {
 
 const styles = StyleSheet.create({
   header: {
-    paddingHorizontal:8*2  ,
-    // paddingTop: 18,
-    // paddingBottom: 14,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-  },
+    // backgroundColor: theme.colors.brandSecondary,
+    backgroundColor: colors.brandTertiary,
 
-  headerSubtitle: {
-    color: "#B6A68B",
-    fontSize: 10,
-    letterSpacing: 2,
-    fontWeight: "700",
-  },
-
-  headerTitle: {
-    color: "#FFFFFF",
-    fontSize: 22,
-    fontWeight: "800",
-    marginTop: 5,
   },
 
   coinBadge: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 7,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 30,
-    overflow: "hidden",
+    gap: spacing.sm,
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.pill,
+    // backgroundColor: colors.brandTertiary,
+    backgroundColor: theme.colors.brandSecondary,
+
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.2)",
-    backgroundColor: "#292720",
+    borderColor: colors.border,
   },
 
   coinText: {
-    color: "#FFD76A",
-    fontSize: 16,
+    color: colors.brandTextColor,
+    fontSize: font.lg,
     fontWeight: "800",
     padding: 0,
     minWidth: 20,
@@ -244,72 +223,73 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    padding: 22,
-    backgroundColor: "rgba(0,0,0,0.75)",
+    padding: spacing.xl,
+    backgroundColor: "rgba(51,35,42,0.55)",
   },
 
   modalCard: {
     width: "100%",
     maxWidth: 360,
-    padding: 25,
-    borderRadius: 28,
+    padding: spacing.xl,
+    borderRadius: radius.lg + 8,
     alignItems: "center",
-    backgroundColor: "#25252D",
+    backgroundColor: colors.surfaceSecondary,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.18)",
+    borderColor: colors.border,
+    ...shadow.lifted,
   },
 
   closeButton: {
     position: "absolute",
-    top: 15,
-    right: 15,
-    width: 35,
-    height: 35,
-    borderRadius: 20,
+    top: spacing.md,
+    right: spacing.md,
+    width: 36,
+    height: 36,
+    borderRadius: radius.pill,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "rgba(255,255,255,0.1)",
+    backgroundColor: colors.surfaceTertiary,
   },
 
   rewardIcon: {
     width: 75,
     height: 75,
-    borderRadius: 25,
-    backgroundColor: "rgba(255,215,106,0.12)",
+    borderRadius: radius.lg,
+    backgroundColor: colors.brandTertiary,
     justifyContent: "center",
     alignItems: "center",
-    marginTop: 15,
-    marginBottom: 20,
+    marginTop: spacing.md,
+    marginBottom: spacing.lg,
   },
 
   modalTitle: {
-    color: "#FFFFFF",
-    fontSize: 23,
+    color: colors.onSurface,
+    fontSize: font.xxl,
     fontWeight: "900",
   },
 
   modalSubtitle: {
-    color: "#B8B8C1",
-    fontSize: 13,
+    color: colors.muted,
+    fontSize: font.sm,
     lineHeight: 20,
     textAlign: "center",
-    marginTop: 10,
-    marginBottom: 25,
+    marginTop: spacing.sm,
+    marginBottom: spacing.xl,
   },
 
   rewardBox: {
     width: "100%",
-    padding: 18,
-    borderRadius: 18,
-    backgroundColor: "rgba(255,215,106,0.08)",
+    padding: spacing.lg,
+    borderRadius: radius.lg,
+    backgroundColor: colors.brandTertiary,
     borderWidth: 1,
-    borderColor: "rgba(255,215,106,0.2)",
+    borderColor: colors.border,
     alignItems: "center",
   },
 
   rewardLabel: {
-    color: "#B6A68B",
-    fontSize: 10,
+    color: colors.onSurfaceTertiary,
+    fontSize: font.sm - 2,
     fontWeight: "800",
     letterSpacing: 2,
   },
@@ -317,38 +297,38 @@ const styles = StyleSheet.create({
   rewardAmount: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
-    marginTop: 12,
+    gap: spacing.sm,
+    marginTop: spacing.md,
   },
 
   rewardText: {
-    color: "#FFD76A",
-    fontSize: 25,
+    color: colors.brandTextColor,
+    fontSize: font.xxl,
     fontWeight: "900",
   },
 
   addButton: {
     width: "100%",
-    marginTop: 22,
-    paddingVertical: 16,
-    borderRadius: 16,
-    backgroundColor: "#FFD76A",
+    marginTop: spacing.xl,
+    paddingVertical: spacing.lg,
+    borderRadius: radius.md,
+    backgroundColor: colors.brandPrimary,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
-    gap: 9,
+    gap: spacing.sm,
   },
 
   addButtonText: {
-    color: "#17120A",
-    fontSize: 15,
-    fontWeight: "900",
+    color: colors.onBrandPrimary,
+    fontSize: font.base,
+    fontWeight: "800",
   },
 
   balanceText: {
-    color: "#A5A5AE",
-    fontSize: 12,
-    marginTop: 17,
+    color: colors.muted,
+    fontSize: font.sm,
+    marginTop: spacing.lg,
   },
 
   pressed: {

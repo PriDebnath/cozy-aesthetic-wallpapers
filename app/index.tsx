@@ -39,181 +39,28 @@ import {
 } from "lucide-react-native";
 import CategorySection from "@/src/components/category/CategorySection";
 import WallpaperSection from "@/src/components/wallpaper-list/WallpaperSection";
-import CoinHeader from "@/src/components/CoinHeader";
-
-// ----------------------------------
-// Configuration
-// ----------------------------------
-
-const TAB_WIDTH = 100;
-const TAB_HEIGHT = 64;
- 
-
- 
-
-// Width of the animated background for each category
-const PILL_WIDTHS = [54, 78, 72, 80, 90];
-
-// Center the pill inside each tab
-const PILL_POSITIONS = PILL_WIDTHS.map(
-  (width, index) =>
-    index * TAB_WIDTH + (TAB_WIDTH - width) / 2
-);
-
-// ----------------------------------
-// Wallpaper Sections
-// ----------------------------------
+import CoinHeader from "@/src/components/header/CoinHeader";
+import { LinearGradient } from "expo-linear-gradient";
+import { theme } from "@/src/theme";
+import Tab, { TAB_HEIGHT, TAB_WIDTH } from "@/src/components/header/TabHeader";
+import TabHeader from "@/src/components/header/TabHeader";
 
 
-function Section({ title }: { title: string }) {
-  return (
-    <View style={styles.section}>
-      <Text style={styles.title}>{title}</Text>
-    </View>
-  );
-}
 
-const pages = [
+export const pages = [
   {
     label: "Category",
-    icon:  LayoutListIcon,
-    component:() => <CategorySection />
-  }
-  ,
-    {
+    icon: LayoutListIcon,
+    component: () => <CategorySection />
+  },
+  {
     label: "Random",
-    icon:   DicesIcon,
-    component:   () =><WallpaperSection/>  
-  }
-,
+    icon: DicesIcon,
+    component: () => <WallpaperSection />
+  },
 
 ];
 
-// ----------------------------------
-// Icons
-// ----------------------------------
-
-
-// ----------------------------------
-// Animated Indicator
-// ----------------------------------
-
-function SlidingIndicator({
-  progress,
-}: {
-  progress:  SharedValue<number>;
-  // progress: Animated.SharedValue<number>;
-}) {
-  const animatedStyle = useAnimatedStyle(() => {
-    const inputRange = [0, 1, 2, 3, 4];
-
-    const width = interpolate(
-      progress.value,
-      inputRange,
-      PILL_WIDTHS,
-      Extrapolation.CLAMP
-    );
-
-    const translateX = interpolate(
-      progress.value,
-      inputRange,
-      PILL_POSITIONS,
-      Extrapolation.CLAMP
-    );
-
-    return {
-      width,
-      transform: [{ translateX }],
-    };
-  });
-
-  return (
-    <Animated.View
-      style={[
-        styles.indicator,
-        animatedStyle,
-      ]}
-    />
-  );
-}
-
-// ----------------------------------
-// Animated Category Tab
-// ----------------------------------
-
-type CategoryTabProps = {
-  index: number;
-  selectedIndex: number;
-  progress: SharedValue<number>;
-  onPress: () => void;
-};
-
-function CategoryTab({
-  index,
-  selectedIndex,
-  progress,
-  onPress,
-}: CategoryTabProps) {
-  const Icon = pages[index].icon;
-
-  const labelWidths = [20, 43, 36, 44, 54];
-
-  const labelStyle = useAnimatedStyle(() => {
-    const width = interpolate(
-      progress.value,
-      [index - 1, index, index + 1],
-      [0, labelWidths[index], 0],
-      Extrapolation.CLAMP
-    );
-
-    const opacity = interpolate(
-      progress.value,
-      [index - 0.7, index, index + 0.7],
-      [0, 1, 0],
-      Extrapolation.CLAMP
-    );
-
-    return {
-      width,
-      opacity,
-    };
-  });
-
-  const focused = selectedIndex === index;
-
-  return (
-    <Pressable
-      onPress={onPress}
-      style={styles.tabButton}
-    >
-      <View style={styles.tabContent}>
-        <Icon
-          size={19}
-          color={focused ? "#24211D" : "#92908B"}
-          strokeWidth={2.2}
-        />
-
-        <Animated.View
-          style={[
-            styles.labelContainer,
-            labelStyle,
-          ]}
-        >
-          <Text
-            numberOfLines={1}
-            style={styles.label}
-          >
-            {pages[index].label}
-          </Text>
-        </Animated.View>
-      </View>
-    </Pressable>
-  );
-}
-
-// ----------------------------------
-// Main Screen
-// ----------------------------------
 
 export default function Index() {
   const layout = useWindowDimensions();
@@ -291,42 +138,17 @@ export default function Index() {
       {/* --------------------------------
           Animated Category Bar
       -------------------------------- */}
-            <CoinHeader/>
+      <CoinHeader />
 
 
-      <View style={styles.tabWrapper}>
-        <ScrollView
-          ref={tabScrollRef}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          bounces={false}
-          style={[
-            styles.tabScroll,
-            { width: layout.width - 32 },
-          ]}
-        >
-          <View style={styles.tabTrack}>
-            {/* Single animated background */}
-
-            <SlidingIndicator progress={progress} />
-
-            {/* Category buttons */}
-
-            <View style={styles.tabRow}>
-              {pages.map((item, tabIndex) => (
-                <CategoryTab
-                  key={item.label  }
-                  index={tabIndex}
-                  selectedIndex={index}
-                  progress={progress}
-                  onPress={() => handleTabPress(tabIndex)}
-                />
-              ))}
-            </View>
-          </View>
-        </ScrollView>
-      </View>
-
+      <TabHeader
+        handleTabPress={handleTabPress}
+        index={index}
+        layout={layout}
+        progress={progress}
+        tabScrollRef={tabScrollRef}
+      // key={}
+      />
       {/* --------------------------------
           Swipeable Wallpaper Pages
       -------------------------------- */}
@@ -345,7 +167,7 @@ export default function Index() {
             key={pages[pageIndex].label}
             style={styles.page}
           >
-            <item.component   />
+            <item.component />
           </View>
         ))}
       </PagerView>
@@ -361,71 +183,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#111110",
-    gap:0,
+    gap: 0,
   },
 
-  tabWrapper: {
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 14,
-    alignItems: "center",
-  },
-
-  tabScroll: {
-    height: TAB_HEIGHT,
-    backgroundColor: "#22221F",
-    borderRadius: 32,
-    borderWidth: 1,
-    borderColor: "#34342F",
-  },
-
-  tabTrack: {
-    width: TAB_WIDTH * pages.length,
-    height: TAB_HEIGHT,
-    position: "relative",
-  },
-
-  // Moving pill
-  indicator: {
-    position: "absolute",
-    top: 6,
-    left: 0,
-    height: 52,
-    backgroundColor: "#E9E2D5",
-    borderRadius: 28,
-    zIndex: 0,
-  },
-
-  tabRow: {
-    flexDirection: "row",
-    height: TAB_HEIGHT,
-    zIndex: 1,
-  },
-
-  tabButton: {
-    width: TAB_WIDTH,
-    height: TAB_HEIGHT,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-
-  tabContent: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 6,
-  },
-
-  labelContainer: {
-    overflow: "hidden",
-  },
-
-  label: {
-    color: "#24211D",
-    fontSize: 12,
-    fontWeight: "700",
-    includeFontPadding: false,
-  },
 
   pager: {
     flex: 1,
