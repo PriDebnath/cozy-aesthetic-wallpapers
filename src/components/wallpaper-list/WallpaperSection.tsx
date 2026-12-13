@@ -128,7 +128,7 @@ function WallpaperCard({
 // Main Gallery
 // --------------------------------------------------
 
-export default function WallpaperGallery() {
+export default function WallpaperSection() {
   const { coin, setCoin } = useCoinStore();
 
   const [selectedWallpaper, setSelectedWallpaper] =

@@ -1,41 +1,72 @@
-const brandColor = '#6FAD0B';
-const brandTextColor = '#013825';
+
+const brandColor = "#E88EAD";
+const brandTextColor = "#8F3D5B";
+
 export const theme = {
   colors: {
-    surface: '#F9FAFB',
-    onSurface: '#111827',
-    surfaceSecondary: '#FFFFFF',
-    onSurfaceSecondary: '#374151',
-    surfaceTertiary: '#F3F4F6',
-    onSurfaceTertiary: '#4B5563',
-    surfaceInverse: '#1F2937',
-    onSurfaceInverse: '#F9FAFB',
-    brand: brandColor ?? '#10B981',
-    brandPrimary: brandColor ?? '#10B981',
-    onBrandPrimary: '#FFFFFF',
-    brandSecondary: '#F59E0B',
-    onBrandSecondary: '#FFFFFF',
-    brandTertiary: '#D1FAE5',
-    onBrandTertiary: brandTextColor ?? '#065F46',
-    success: brandColor ?? '#10B981',
-    warning: '#F59E0B',
-    error: '#EF4444',
-    info: '#3B82F6',
-    border: '#E5E7EB',
-    borderStrong: '#D1D5DB',
-    divider: '#E5E7EB',
-    muted: '#6B7280',
+    surface: "#FFF8FA",
+    onSurface: "#33232A",
+
+    surfaceSecondary: "#FFFFFF",
+    onSurfaceSecondary: "#59434D",
+
+    surfaceTertiary: "#FCEEF3",
+    onSurfaceTertiary: "#80616E",
+
+    surfaceInverse: "#49313C",
+    onSurfaceInverse: "#FFFFFF",
+
+    brand: brandColor,
+    brandPrimary: brandColor,
+    onBrandPrimary: "#FFFFFF",
+
+    brandSecondary: "#F4B8CC",
+    onBrandSecondary: "#71374E",
+
+    brandTertiary: "#FCE5ED",
+    onBrandTertiary: brandTextColor,
+
+    success: "#65A98A",
+    warning: "#E9AC62",
+    error: "#E47787",
+    info: "#83A9D6",
+
+    border: "#F2DCE5",
+    borderStrong: "#E8C5D3",
+    divider: "#F5E6EC",
+
+    muted: "#A58C97",
+
     brandColor,
     brandTextColor,
-    brandWarningBg: '#ffeac6',
-    brandWarningText: '#F59E0B',
-    brandSuccessBg: '#10B981',
-    brandSuccessText: brandTextColor ?? '#065F46',
-    brandErrorBg: '#ffcbcb',
-    brandErrorText: '#EF4444',
+
+    brandWarningBg: "#FFF1DA",
+    brandWarningText: "#C58A3D",
+
+    brandSuccessBg: "#E5F4EC",
+    brandSuccessText: "#438465",
+
+    brandErrorBg: "#FCE5E9",
+    brandErrorText: "#D65D75",
   },
-  spacing: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48 },
-  radius: { sm: 6, md: 12, lg: 20, pill: 999 },
+
+  spacing: {
+    xs: 4,
+    sm: 8,
+    md: 12,
+    lg: 16,
+    xl: 24,
+    xxl: 32,
+    xxxl: 48,
+  },
+
+  radius: {
+    sm: 6,
+    md: 12,
+    lg: 20,
+    pill: 999,
+  },
+
   font: {
     sm: 12,
     base: 14,
@@ -44,16 +75,18 @@ export const theme = {
     xxl: 24,
     xxxl: 32,
   },
+
   shadow: {
     card: {
-      shadowColor: '#000',
+      shadowColor: "#B76B89",
       shadowOffset: { width: 0, height: 2 },
       shadowOpacity: 0.06,
       shadowRadius: 8,
       elevation: 2,
     },
+
     lifted: {
-      shadowColor: '#000',
+      shadowColor: "#B76B89",
       shadowOffset: { width: 0, height: 6 },
       shadowOpacity: 0.12,
       shadowRadius: 16,

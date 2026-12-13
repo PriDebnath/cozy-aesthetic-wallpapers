@@ -33,7 +33,13 @@ import {
   Image as ImageIcon,
   Sparkles,
   House,
+  Layout,
+  LayoutListIcon,
+  DicesIcon,
 } from "lucide-react-native";
+import CategorySection from "@/src/components/category/CategorySection";
+import WallpaperSection from "@/src/components/wallpaper-list/WallpaperSection";
+import CoinHeader from "@/src/components/CoinHeader";
 
 // ----------------------------------
 // Configuration
@@ -41,22 +47,9 @@ import {
 
 const TAB_WIDTH = 100;
 const TAB_HEIGHT = 64;
+ 
 
-const TAB_KEYS = [
-  "all",
-  "nature",
-  "anime",
-  "minimal",
-  "aesthetic",
-];
-
-const TAB_LABELS = [
-  "All",
-  "Nature",
-  "Anime",
-  "Minimal",
-  "Aesthetic",
-];
+ 
 
 // Width of the animated background for each category
 const PILL_WIDTHS = [54, 78, 72, 80, 90];
@@ -71,11 +64,6 @@ const PILL_POSITIONS = PILL_WIDTHS.map(
 // Wallpaper Sections
 // ----------------------------------
 
-const All = () => <Section title="All Wallpapers" />;
-const Nature = () => <Section title="Nature Wallpapers" />;
-const Anime = () => <Section title="Anime Wallpapers" />;
-const Minimal = () => <Section title="Minimal Wallpapers" />;
-const Aesthetic = () => <Section title="Aesthetic Wallpapers" />;
 
 function Section({ title }: { title: string }) {
   return (
@@ -86,24 +74,25 @@ function Section({ title }: { title: string }) {
 }
 
 const pages = [
-  All,
-  Nature,
-  Anime,
-  Minimal,
-  Aesthetic,
+  {
+    label: "Category",
+    icon:  LayoutListIcon,
+    component:() => <CategorySection />
+  }
+  ,
+    {
+    label: "Random",
+    icon:   DicesIcon,
+    component:   () =><WallpaperSection/>  
+  }
+,
+
 ];
 
 // ----------------------------------
 // Icons
 // ----------------------------------
 
-const icons = [
-  ImageIcon,
-  Trees,
-  Sparkles,
-  Palette,
-  House,
-];
 
 // ----------------------------------
 // Animated Indicator
@@ -165,7 +154,7 @@ function CategoryTab({
   progress,
   onPress,
 }: CategoryTabProps) {
-  const Icon = icons[index];
+  const Icon = pages[index].icon;
 
   const labelWidths = [20, 43, 36, 44, 54];
 
@@ -214,7 +203,7 @@ function CategoryTab({
             numberOfLines={1}
             style={styles.label}
           >
-            {TAB_LABELS[index]}
+            {pages[index].label}
           </Text>
         </Animated.View>
       </View>
@@ -302,6 +291,8 @@ export default function Index() {
       {/* --------------------------------
           Animated Category Bar
       -------------------------------- */}
+            <CoinHeader/>
+
 
       <View style={styles.tabWrapper}>
         <ScrollView
@@ -322,9 +313,9 @@ export default function Index() {
             {/* Category buttons */}
 
             <View style={styles.tabRow}>
-              {TAB_KEYS.map((key, tabIndex) => (
+              {pages.map((item, tabIndex) => (
                 <CategoryTab
-                  key={key}
+                  key={item.label  }
                   index={tabIndex}
                   selectedIndex={index}
                   progress={progress}
@@ -349,12 +340,12 @@ export default function Index() {
         onPageScroll={handlePageScroll}
         onPageSelected={handlePageSelected}
       >
-        {pages.map((Page, pageIndex) => (
+        {pages.map((item, pageIndex) => (
           <View
-            key={TAB_KEYS[pageIndex]}
+            key={pages[pageIndex].label}
             style={styles.page}
           >
-            <Page />
+            <item.component   />
           </View>
         ))}
       </PagerView>
@@ -370,6 +361,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#111110",
+    gap:0,
   },
 
   tabWrapper: {
@@ -388,7 +380,7 @@ const styles = StyleSheet.create({
   },
 
   tabTrack: {
-    width: TAB_WIDTH * TAB_KEYS.length,
+    width: TAB_WIDTH * pages.length,
     height: TAB_HEIGHT,
     position: "relative",
   },

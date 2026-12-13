@@ -58,15 +58,15 @@ export default function CoinHeader() {
   return (
     <>
       <View style={styles.header}>
-        <View>
-          <Text style={styles.headerSubtitle}>
+       <View>
+           {/* <Text style={styles.headerSubtitle}>
             YOUR COLLECTION
           </Text>
 
           <Text style={styles.headerTitle}>
             Discover wallpapers
-          </Text>
-        </View>
+          </Text>*/}
+        </View> 
 
         <Pressable
           onPress={() => setModalVisible(true)}
@@ -195,9 +195,9 @@ export default function CoinHeader() {
 
 const styles = StyleSheet.create({
   header: {
-    paddingHorizontal: 18,
-    paddingTop: 18,
-    paddingBottom: 14,
+    paddingHorizontal:8*2  ,
+    // paddingTop: 18,
+    // paddingBottom: 14,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
