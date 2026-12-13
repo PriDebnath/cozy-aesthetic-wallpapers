@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: package-lock.json
 
       # --------------------------------------------------
       # Java
@@ -42,24 +42,24 @@ jobs:
       # --------------------------------------------------
       # Create .env
       # --------------------------------------------------
-      - name: Create .env
-        # working-directory: frontend
-        run: |
-          echo "EXPO_PUBLIC_BACKEND_URL=${{ vars.EXPO_PUBLIC_BACKEND_URL }}" >> .env
-          echo "EXPO_PUBLIC_TRUECALLER_CLIENT_ID=${{ secrets.EXPO_PUBLIC_TRUECALLER_CLIENT_ID }}" >> .env
+      # - name: Create .env
+      #   # working-directory: frontend
+      #   run: |
+      #     echo "EXPO_PUBLIC_BACKEND_URL=${{ vars.EXPO_PUBLIC_BACKEND_URL }}" >> .env
+      #     echo "EXPO_PUBLIC_TRUECALLER_CLIENT_ID=${{ secrets.EXPO_PUBLIC_TRUECALLER_CLIENT_ID }}" >> .env
 
       # --------------------------------------------------
       # Install dependencies
       # --------------------------------------------------
       - name: Install dependencies
-        working-directory: frontend
+        # working-directory: frontend
         run: npm install
 
       # --------------------------------------------------
       # Generate Android native project
       # --------------------------------------------------
       - name: Generate Android project
-        working-directory: frontend
+        # working-directory: frontend
         run: npx expo prebuild --platform android --no-install
 
       # --------------------------------------------------
@@ -71,7 +71,7 @@ jobs:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('frontend/android/**/*.gradle*', 'frontend/android/**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
 
@@ -79,13 +79,13 @@ jobs:
       # Make gradlew executable
       # --------------------------------------------------
       - name: Make gradlew executable
-        run: chmod +x frontend/android/gradlew
+        run: chmod +x android/gradlew
 
       # --------------------------------------------------
       # Configure Gradle
       # --------------------------------------------------
       - name: Configure Gradle
-        working-directory: frontend/android
+        working-directory: android
         run: |
           mkdir -p ~/.gradle
 
@@ -108,9 +108,9 @@ jobs:
       # Build Release APK
       # --------------------------------------------------
       - name: Build Release APK
-        working-directory: frontend/android
+        working-directory: android
         run: |
-          ./gradlew assembleRelease \
+          ./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a \
             --build-cache \
             --parallel \
             --stacktrace
@@ -128,13 +128,13 @@ jobs:
       # --------------------------------------------------
       - name: Prepare APK
         run: |
-          mkdir -p frontend/apks
+          mkdir -p apks
 
-          cp frontend/android/app/build/outputs/apk/release/app-release.apk \
-             frontend/apks/app-release.apk
+          cp android/app/build/outputs/apk/release/app-release.apk \
+             apks/app-release.apk
 
           echo "=== APK size ==="
-          ls -lh frontend/apks/app-release.apk
+          ls -lh apks/app-release.apk
 
       # --------------------------------------------------
       # Upload APK as GitHub Actions artifact
@@ -143,7 +143,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: android-release-apk
-          path: frontend/apks/app-release.apk
+          path: apks/app-release.apk
 
       # --------------------------------------------------
       # Upload APK to GitHub Release
@@ -152,14 +152,14 @@ jobs:
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: frontend/apks/app-release.apk
+          files: apks/app-release.apk
 
       # ==================================================
       # DEBUG BUILD — DISABLED FOR NOW
       # ==================================================
 
       # - name: Build Debug APK
-      #   working-directory: frontend/android
+      #   working-directory: android
       #   run: |
       #     ./gradlew assembleDebug \
       #       --no-daemon \
@@ -167,11 +167,11 @@ jobs:
 
       # - name: Prepare Debug APK
       #   run: |
-      #     cp frontend/android/app/build/outputs/apk/debug/app-debug.apk \
-      #        frontend/apks/app-debug.apk
+      #     cp android/app/build/outputs/apk/debug/app-debug.apk \
+      #        apks/app-debug.apk
 
       # - name: Upload Debug APK
       #   uses: actions/upload-artifact@v4
       #   with:
       #     name: android-debug-apk
-      #     path: frontend/apks/app-debug.apk
+      #     path: apks/app-debug.apk
