@@ -1,141 +1,183 @@
+
 import { pages } from "@/app";
 import { theme } from "@/src/theme";
 import { LinearGradient } from "expo-linear-gradient";
-import { ScrollView, View,StyleSheet, ScaledSize, Pressable , Text} from "react-native";
-
+import {
+  ScrollView,
+  View,
+  StyleSheet,
+  ScaledSize,
+  Pressable,
+  Text,
+} from "react-native";
 
 import Animated, {
-  useSharedValue,
   useAnimatedStyle,
   interpolate,
   Extrapolation,
   type SharedValue,
 } from "react-native-reanimated";
 
-
-
-interface Props{
- tabScrollRef: React.RefObject<ScrollView | null>
-   layout: ScaledSize 
-     progress: SharedValue<number>
-       handleTabPress: (nextIndex: number) => void
-       index: number
+interface Props {
+  tabScrollRef: React.RefObject<ScrollView | null>;
+  layout: ScaledSize;
+  progress: SharedValue<number>;
+  handleTabPress: (nextIndex: number) => void;
+  index: number;
 }
 
+const { colors, spacing, radius, font } = theme;
 
-export const TAB_WIDTH = 100;
-export const TAB_HEIGHT = 64;
- 
-// Width of the animated background for each category
-export const PILL_WIDTHS = [54, 78, 72, 80, 90];
+// export const TAB_WIDTH = 100;
+// export const TAB_HEIGHT = 64;
 
-// Center the pill inside each tab
+export const TAB_HEIGHT = 44;
+
+export const TAB_PADDING = 4;
+
+export const TAB_WIDTH = 180;
+
+export const PILL_WIDTHS = [80, 78, 72, 80, 90];
+
 export const PILL_POSITIONS = PILL_WIDTHS.map(
   (width, index) =>
     index * TAB_WIDTH + (TAB_WIDTH - width) / 2
 );
 
- 
-export const PAGE_GRADIENT = [theme.colors.brandTertiary, "#FFF8FA", "transparent"] as const;
+export const PAGE_GRADIENT = [
+  colors.brandTertiary,
+  // colors.surface,
+  "transparent",
+] as const;
 
-export default function TabHeader(props: Props) {
-  let { 
-    index,
-    tabScrollRef,
-    layout,
-progress,
-handleTabPress,
-   } = props
+export default function TabHeader({
+  index,
+  tabScrollRef,
+  layout,
+  progress,
+  handleTabPress,
+}: Props) {
+  const tabWidth = Math.max(
+  100,
+  (layout.width - 32) / pages.length
+);
 
-return(
-
-  
-     <LinearGradient
-          colors={PAGE_GRADIENT}
-          locations={[0, 0.55, 1]}
-          // style={styles.headerBackground}
-          pointerEvents="box-none"
+  return (
+    <LinearGradient
+      colors={PAGE_GRADIENT}
+      locations={[0, 0.55, 1]}
+      style={styles.headerBackground}
+      pointerEvents="box-none"
+    >
+      <View style={styles.tabWrapper}>
+        <ScrollView
+          ref={tabScrollRef}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          bounces={false}
+          style={[
+            styles.tabScroll,
+            { width: layout.width - spacing.xxl },
+          ]}
         >
-        <View style={styles.tabWrapper}>
-          <ScrollView
-            ref={tabScrollRef}
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            bounces={false}
-            style={[
-              styles.tabScroll,
-              { width: layout.width - 32 },
-            ]}
-          >
-            <View style={styles.tabTrack}>
-              {/* Single animated background */}
-  
-              <SlidingIndicator progress={progress} />
-  
-              {/* Category buttons */}
-  
-              <View style={styles.tabRow}>
-                {pages.map((item, tabIndex) => (
-                  <CategoryTab
-                    key={item.label  }
-                    index={tabIndex}
-                    selectedIndex={index}
-                    progress={progress}
-                    onPress={() => handleTabPress(tabIndex)}
-                  />
-                ))}
-              </View>
-            </View>
-          </ScrollView>
-        </View>
-        </LinearGradient>
-  
-)
+          {/* <View style={styles.tabTrack}> */}
+            <View
+  style={[
+    styles.tabTrack,
+    { width: tabWidth * pages.length },
+  ]}
+>
+            <SlidingIndicator progress={progress} tabWidth={tabWidth} />
 
+            <View style={styles.tabRow}>
+              {pages.map((item, tabIndex) => (
+                <CategoryTab
+                  // key={item.label}
+                  // index={tabIndex}
+                  // selectedIndex={index}
+                  // progress={progress}
+                  // onPress={() => handleTabPress(tabIndex)}
+                    key={item.label}
+        index={tabIndex}
+        selectedIndex={index}
+        progress={progress}
+        onPress={() => handleTabPress(tabIndex)}
+        tabWidth={tabWidth}
+                />
+              ))}
+            </View>
+          </View>
+        </ScrollView>
+      </View>
+    </LinearGradient>
+  );
 }
+
+// function SlidingIndicator({
+//   progress,
+// }: {
+//   progress: SharedValue<number>;
+// }) {
+//   const animatedStyle = useAnimatedStyle(() => {
+//     const inputRange = [0, 1, 2, 3, 4];
+
+//     const width = interpolate(
+//       progress.value,
+//       inputRange,
+//       PILL_WIDTHS,
+//       Extrapolation.CLAMP
+//     );
+
+//     const translateX = interpolate(
+//       progress.value,
+//       inputRange,
+//       PILL_POSITIONS,
+//       Extrapolation.CLAMP
+//     );
+
+//     return {
+//       width,
+//       transform: [{ translateX }],
+//     };
+//   });
+
+//   return (
+//     <Animated.View
+//       style={[styles.indicator, animatedStyle]}
+//     />
+//   );
+// }
+
 
 function SlidingIndicator({
   progress,
+  tabWidth,
 }: {
-  progress:  SharedValue<number>;
-  // progress: Animated.SharedValue<number>;
+  progress: SharedValue<number>;
+  tabWidth: number;
 }) {
-  const animatedStyle = useAnimatedStyle(() => {
-    const inputRange = [0, 1, 2, 3, 4];
-
-    const width = interpolate(
-      progress.value,
-      inputRange,
-      PILL_WIDTHS,
-      Extrapolation.CLAMP
-    );
-
-    const translateX = interpolate(
-      progress.value,
-      inputRange,
-      PILL_POSITIONS,
-      Extrapolation.CLAMP
-    );
-
-    return {
-      width,
-      transform: [{ translateX }],
-    };
-  });
+  const animatedStyle = useAnimatedStyle(() => ({
+    width: tabWidth - TAB_PADDING * 2,
+    transform: [
+      {
+        translateX:
+          progress.value * tabWidth + TAB_PADDING,
+      },
+    ],
+  }));
 
   return (
     <Animated.View
-      style={[
-        styles.indicator,
-        animatedStyle,
-      ]}
+      style={[styles.indicator, animatedStyle]}
     />
   );
 }
 
+
 type CategoryTabProps = {
   index: number;
   selectedIndex: number;
+  tabWidth:number
   progress: SharedValue<number>;
   onPress: () => void;
 };
@@ -145,6 +187,7 @@ function CategoryTab({
   selectedIndex,
   progress,
   onPress,
+  tabWidth,
 }: CategoryTabProps) {
   const Icon = pages[index].icon;
 
@@ -154,7 +197,7 @@ function CategoryTab({
     const width = interpolate(
       progress.value,
       [index - 1, index, index + 1],
-      [0, labelWidths[index], 0],
+      [0, labelWidths[index] ?? 40, 0],
       Extrapolation.CLAMP
     );
 
@@ -176,12 +219,22 @@ function CategoryTab({
   return (
     <Pressable
       onPress={onPress}
-      style={styles.tabButton}
+      // style={styles.tabButton}
+      style={
+       {   width: tabWidth,
+  height: TAB_HEIGHT,
+  alignItems: "center",
+  justifyContent: "center",
+    }  }
     >
       <View style={styles.tabContent}>
         <Icon
           size={19}
-          color={focused ? "#24211D" : "#92908B"}
+          color={
+            focused
+              ? colors.brandTextColor
+              : colors.muted
+          }
           strokeWidth={2.2}
         />
 
@@ -204,27 +257,31 @@ function CategoryTab({
 }
 
 const styles = StyleSheet.create({
+  headerBackground: {
+    // paddingBottom: spacing.sm,
+  },
 
   tabWrapper: {
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 14,
+    paddingHorizontal: spacing.lg,
+    // paddingTop: spacing.md,
+    // paddingBottom: spacing.sm,
     alignItems: "center",
   },
 
-    tabScroll: {
+  tabScroll: {
     height: TAB_HEIGHT,
-    backgroundColor: "#22221F",
-    borderRadius: 32,
+    backgroundColor: colors.surfaceSecondary,
+    borderRadius: radius.pill,
     borderWidth: 1,
-    borderColor: "#34342F",
-  },  tabTrack: {
+    borderColor: colors.border,
+  },
+
+  tabTrack: {
     width: TAB_WIDTH * pages?.length,
     height: TAB_HEIGHT,
     position: "relative",
   },
 
-  
   tabButton: {
     width: TAB_WIDTH,
     height: TAB_HEIGHT,
@@ -238,6 +295,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 6,
   },
+
   tabRow: {
     flexDirection: "row",
     height: TAB_HEIGHT,
@@ -249,21 +307,29 @@ const styles = StyleSheet.create({
   },
 
   label: {
-    color: "#24211D",
-    fontSize: 12,
-    fontWeight: "700",
+    color: colors.brandTextColor,
+    fontSize: font.sm,
+    fontWeight: "800",
     includeFontPadding: false,
   },
 
-    // Moving pill
-  indicator: {
-    position: "absolute",
-    top: 6,
-    left: 0,
-    height: 52,
-    backgroundColor: "#E9E2D5",
-    borderRadius: 28,
-    zIndex: 0,
-  },
-}
-)
+  // indicator: {
+  //   position: "absolute",
+  //   top: 6,
+  //   left: 0,
+  //   height: 52,
+  //   backgroundColor: colors.brandTertiary,
+  //   borderRadius: radius.pill,
+  //   zIndex: 0,
+  // },
+ indicator: {
+  position: "absolute",
+  top: TAB_PADDING,
+  left: 0,
+  height: TAB_HEIGHT - TAB_PADDING * 2,
+  backgroundColor: colors.brandTertiary,
+  borderRadius: radius.pill,
+  zIndex: 0,
+
+},
+});
