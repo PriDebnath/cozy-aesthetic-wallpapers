@@ -65,7 +65,7 @@ export default function TabHeader({
   return (
     <LinearGradient
       colors={PAGE_GRADIENT}
-      locations={[0, 0.55, 1]}
+      locations={[0,1]}
       style={styles.headerBackground}
       pointerEvents="box-none"
     >
@@ -258,7 +258,7 @@ function CategoryTab({
 
 const styles = StyleSheet.create({
   headerBackground: {
-    // paddingBottom: spacing.sm,
+    paddingBottom: spacing.sm,
   },
 
   tabWrapper: {
@@ -324,7 +324,8 @@ const styles = StyleSheet.create({
   // },
  indicator: {
   position: "absolute",
-  top: TAB_PADDING,
+  top: TAB_PADDING/2,
+  // top: TAB_PADDING ,
   left: 0,
   height: TAB_HEIGHT - TAB_PADDING * 2,
   backgroundColor: colors.brandTertiary,
