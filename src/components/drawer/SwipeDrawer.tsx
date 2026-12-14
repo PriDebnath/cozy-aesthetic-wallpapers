@@ -11,7 +11,7 @@ import {
 import { BlurView } from "expo-blur";
 
 import Animated, {
-    SharedValue,
+  type SharedValue,
   useAnimatedStyle,
 } from "react-native-reanimated";
 
@@ -22,17 +22,20 @@ import {
 
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { useSwipeDrawer } from "../../hooks/useSwipeDrawer";
+import type { DrawerGesture } from "../../hooks/useSwipeDrawer";
 import { theme } from "../../theme";
 
 const { colors, radius, shadow } = theme;
 
+export type DrawerSide = "left" | "right";
+
 interface SwipeDrawerProps {
   visible: boolean;
   width: number;
+  side?: DrawerSide;
   translateX: SharedValue<number>;
   backdropOpacity: SharedValue<number>;
-  gesture: ReturnType<typeof import("react-native-gesture-handler").Gesture.Pan>;
+  gesture: DrawerGesture;
   onClose: () => void;
   children: React.ReactNode;
 }
@@ -40,14 +43,19 @@ interface SwipeDrawerProps {
 export function SwipeDrawer({
   visible,
   width,
+  side = "right",
   translateX,
   backdropOpacity,
   gesture,
   onClose,
   children,
 }: SwipeDrawerProps) {
+  const isRight = side === "right";
+
   const panelStyle = useAnimatedStyle(() => ({
-    transform: [{ translateX: translateX.value }],
+    transform: [
+      { translateX: translateX.value * (isRight ? 1 : -1) },
+    ],
   }));
 
   const backdropStyle = useAnimatedStyle(() => ({
@@ -63,31 +71,45 @@ export function SwipeDrawer({
       onRequestClose={onClose}
     >
       <GestureHandlerRootView style={{ flex: 1 }}>
-        <SafeAreaView style={styles.overlay}>
+        <SafeAreaView
+          style={[
+            styles.overlay,
+            {
+              justifyContent: isRight ? "flex-end" : "flex-start",
+            },
+          ]}
+        >
+          {/* Backdrop */}
           <Animated.View
             pointerEvents="none"
-            style={[StyleSheet.absoluteFill, backdropStyle]}
+            style={[
+              StyleSheet.absoluteFillObject,
+              backdropStyle,
+            ]}
           >
             <BlurView
               intensity={35}
               tint="dark"
               experimentalBlurMethod="dimezisBlurView"
-              style={StyleSheet.absoluteFill}
+              style={StyleSheet.absoluteFillObject}
             />
 
             <View style={styles.backdropTint} />
           </Animated.View>
 
+          {/* Outside click */}
           <Pressable
             style={styles.backdropPress}
             onPress={onClose}
           />
 
+          {/* Drawer */}
           <GestureDetector gesture={gesture}>
             <Animated.View
               style={[
                 styles.drawer,
                 { width },
+                isRight ? styles.rightDrawer : styles.leftDrawer,
                 panelStyle,
               ]}
             >
@@ -104,7 +126,6 @@ const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     flexDirection: "row",
-    justifyContent: "flex-end",
   },
 
   backdropTint: {
@@ -122,10 +143,19 @@ const styles = StyleSheet.create({
     padding: theme.spacing.xl,
     paddingTop: theme.spacing.xxl,
     backgroundColor: colors.surfaceSecondary,
+    borderColor: colors.border,
+    ...shadow.lifted,
+  },
+
+  rightDrawer: {
     borderTopLeftRadius: radius.lg + 8,
     borderBottomLeftRadius: radius.lg + 8,
     borderLeftWidth: 1,
-    borderColor: colors.border,
-    ...shadow.lifted,
+  },
+
+  leftDrawer: {
+    borderTopRightRadius: radius.lg + 8,
+    borderBottomRightRadius: radius.lg + 8,
+    borderRightWidth: 1,
   },
 });

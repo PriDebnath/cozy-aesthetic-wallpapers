@@ -33,7 +33,7 @@ export default function CoinHeader() {
   const { coin, addCoins, adding } = useCoinRewards();
 
   const animatedProps = useAnimatedNumber(coin);
-
+let side = 'right' as const
   const {
     visible,
     drawerWidth,
@@ -42,7 +42,9 @@ export default function CoinHeader() {
     open,
     close,
     gesture,
-  } = useSwipeDrawer();
+  } = useSwipeDrawer({
+    side
+  });
 
   const handleAddCoins = () => {
     if (addCoins(10)) {
@@ -52,9 +54,6 @@ export default function CoinHeader() {
 
   return (
     <>
-      {/* Header */}
-      <View style={styles.header}>
-        <View />
 
         <Pressable
           onPress={open}
@@ -82,16 +81,14 @@ export default function CoinHeader() {
             strokeWidth={2}
           />
         </Pressable>
-      </View>
-
-      {/* Coin Drawer */}
-      <SwipeDrawer
+       <SwipeDrawer
         visible={visible}
         width={drawerWidth}
         translateX={translateX}
         backdropOpacity={backdropOpacity}
         gesture={gesture}
         onClose={close}
+        side={side}
       >
         {/* Close button */}
         <Pressable
@@ -173,19 +170,14 @@ export default function CoinHeader() {
           Current balance: {coin} coins
         </Text>
       </SwipeDrawer>
+     
+
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  header: {
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    backgroundColor: colors.brandTertiary,
-  },
+
 
   coinBadge: {
     flexDirection: "row",

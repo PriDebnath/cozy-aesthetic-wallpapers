@@ -45,8 +45,9 @@ export const PILL_POSITIONS = PILL_WIDTHS.map(
 );
 
 export const PAGE_GRADIENT = [
-  colors.brandTertiary,
-  // colors.surface,
+  // colors.brandTertiary,
+  // colors.brandTertiary,
+  "transparent",
   "transparent",
 ] as const;
 
@@ -272,7 +273,7 @@ const styles = StyleSheet.create({
     height: TAB_HEIGHT,
     backgroundColor: colors.surfaceSecondary,
     borderRadius: radius.pill,
-    borderWidth: 1,
+    // borderWidth: 1,
     borderColor: colors.border,
   },
 
@@ -324,8 +325,8 @@ const styles = StyleSheet.create({
   // },
  indicator: {
   position: "absolute",
-  top: TAB_PADDING/2,
-  // top: TAB_PADDING ,
+  // top: TAB_PADDING/2,
+  top: TAB_PADDING ,
   left: 0,
   height: TAB_HEIGHT - TAB_PADDING * 2,
   backgroundColor: colors.brandTertiary,

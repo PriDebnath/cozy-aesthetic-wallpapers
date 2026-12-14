@@ -11,6 +11,8 @@ import {
 
 import { Gesture } from "react-native-gesture-handler";
 
+import type { DrawerSide } from "../components/drawer/SwipeDrawer";
+
 const DURATION = 350;
 const CLOSE_THRESHOLD = 80;
 const VELOCITY_THRESHOLD = 700;
@@ -18,11 +20,13 @@ const VELOCITY_THRESHOLD = 700;
 interface UseSwipeDrawerOptions {
   widthRatio?: number;
   maxWidth?: number;
+  side?: DrawerSide;
 }
 
 export function useSwipeDrawer({
   widthRatio = 0.88,
   maxWidth = 400,
+  side = "right",
 }: UseSwipeDrawerOptions = {}) {
   const { width } = useWindowDimensions();
 
@@ -30,8 +34,11 @@ export function useSwipeDrawer({
 
   const [visible, setVisible] = useState(false);
 
+  // Always animate from positive width to zero.
   const translateX = useSharedValue(drawerWidth);
   const backdropOpacity = useSharedValue(0);
+
+  const direction = side === "right" ? 1 : -1;
 
   const open = useCallback(() => {
     translateX.value = drawerWidth;
@@ -71,15 +78,24 @@ export function useSwipeDrawer({
   }, [drawerWidth, translateX, backdropOpacity]);
 
   const gesture = Gesture.Pan()
-    .activeOffsetX(10)
+    .activeOffsetX(side === "right" ? 10 : -10)
     .failOffsetY([-15, 15])
     .onUpdate((event) => {
-      translateX.value = Math.max(0, event.translationX);
+      // Convert physical movement into positive closing distance.
+      const distance = event.translationX * direction;
+
+      translateX.value = Math.max(
+        0,
+        Math.min(drawerWidth, distance)
+      );
     })
     .onEnd((event) => {
+      const distance = event.translationX * direction;
+      const velocity = event.velocityX * direction;
+
       const shouldClose =
-        event.translationX > CLOSE_THRESHOLD ||
-        event.velocityX > VELOCITY_THRESHOLD;
+        distance > CLOSE_THRESHOLD ||
+        velocity > VELOCITY_THRESHOLD;
 
       if (shouldClose) {
         runOnJS(close)();
@@ -101,3 +117,5 @@ export function useSwipeDrawer({
     gesture,
   };
 }
+
+export type DrawerGesture = ReturnType<typeof Gesture.Pan>;

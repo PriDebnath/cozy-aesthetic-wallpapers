@@ -41,6 +41,7 @@ import CategorySection from "@/src/feature/wallpaper/components/category/Categor
 import CoinHeader from "@/src/feature/wallpaper/components/header/CoinHeader";
 import TabHeader, { TAB_WIDTH } from "@/src/feature/wallpaper/components/header/TabHeader";
 import WallpaperSection from "@/src/feature/wallpaper/components/wallpaper-list/WallpaperSection";
+import Header from "@/src/feature/wallpaper/components/header/Header";
 
 
 
@@ -135,7 +136,7 @@ export default function Index() {
       {/* --------------------------------
           Animated Category Bar
       -------------------------------- */}
-      <CoinHeader />
+      <Header />
 
 
       <TabHeader
