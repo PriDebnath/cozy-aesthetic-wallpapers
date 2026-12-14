@@ -17,6 +17,7 @@ import Animated, {
 
 import { wallpaperCategory } from "@/assets/script/wallpaperAssets";
 import { theme } from "@/src/theme";
+import { LinearGradient } from "expo-linear-gradient";
 // import { theme } from "@/theme";
 
 type Category = (typeof wallpaperCategory)[keyof typeof wallpaperCategory];
@@ -97,11 +98,29 @@ function CategoryCard({ item }: { item: Category }) {
   );
 }
 
+
+export const CATEGORY_SECTION_PAGE_GRADIENT = [
+  // colors.brandTertiary,
+    "transparent",
+
+  colors.brandTertiary,
+  colors.brandTertiary,
+  // colors.surface,
+] as const;
+
+
 export default function CategorySection() {
   const categories = Object.values(wallpaperCategory);
 
-  return (
-    <View style={styles.container}>
+  return (   
+  <LinearGradient
+                colors={CATEGORY_SECTION_PAGE_GRADIENT}
+                locations={[0,0.8,1]}
+                style={styles.container}
+                >
+
+    {/* <View style={styles.container}> */}
+    
         
       <View style={styles.header}>
         <Text style={styles.heading}>
@@ -122,12 +141,16 @@ export default function CategorySection() {
           <CategoryCard key={item.key} item={item} />
         ))}
       </ScrollView>
-    </View>
+    {/* </View> */}
+                </LinearGradient>
+
   );
 }
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
+
     marginTop: spacing.lg,
   },
 

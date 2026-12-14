@@ -7,19 +7,11 @@ import {
   FlatList,
   StyleSheet,
   Dimensions,
-  Pressable,
-  Modal,
   Alert,
-  ActivityIndicator,
 } from "react-native";
 
 import Animated, {
   FadeInDown,
-  FadeIn,
-  ZoomIn,
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring,
 } from "react-native-reanimated";
 
 import { BlurView } from "expo-blur";
@@ -37,14 +29,15 @@ import { useCoinStore } from "../../store/coin.store";
 import { decryptWallpaper } from "../../utils/wallpaperCrypto";
 import { ConfirmationModal } from "./ConfirmationModal";
 import { BouncyButton } from "./BouncyButton";
+import { theme} from "@/src/theme";
+let { colors, radius, spacing, font, shadow ,} = theme
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
-const GAP = 13;
+const GAP = spacing.md;
 const COLUMNS = 2;
 
 const ITEM_WIDTH =
-  (SCREEN_WIDTH - 32 - GAP) / COLUMNS;
-
+  (SCREEN_WIDTH - spacing.xl * 2 - GAP) / COLUMNS;
 
 // --------------------------------------------------
 // Wallpaper Card
@@ -86,14 +79,16 @@ function WallpaperCard({
           style={styles.imageGradient}
         />
 
-        {/* Glass information panel */}
         <BlurView
           intensity={35}
           tint="dark"
           style={styles.cardGlass}
         >
           <View style={styles.cardInfo}>
-            <Text style={styles.wallpaperTitle} numberOfLines={1}>
+            <Text
+              style={styles.wallpaperTitle}
+              numberOfLines={1}
+            >
               {item.title}
             </Text>
 
@@ -102,8 +97,9 @@ function WallpaperCard({
                 <Ionicons
                   name="logo-bitcoin"
                   size={17}
-                  color="#FFD76A"
+                  color={colors.brand}
                 />
+
                 <Text style={styles.priceText}>
                   {item.coin}
                 </Text>
@@ -113,7 +109,7 @@ function WallpaperCard({
                 <Ionicons
                   name="arrow-down"
                   size={18}
-                  color="#151515"
+                  color={colors.onBrandPrimary}
                 />
               </View>
             </View>
@@ -127,6 +123,15 @@ function WallpaperCard({
 // --------------------------------------------------
 // Main Gallery
 // --------------------------------------------------
+
+export const PAGE_GRADIENT = [
+  // colors.brandTertiary,
+    "transparent",
+
+  colors.brandTertiary,
+  colors.brandTertiary,
+  // colors.surface,
+] as const;
 
 export default function WallpaperSection() {
   const { coin, setCoin } = useCoinStore();
@@ -212,9 +217,14 @@ export default function WallpaperSection() {
   };
 
   return (
-    <View style={styles.container}>
-
-  
+      
+        <LinearGradient
+          colors={PAGE_GRADIENT}
+          locations={[0,0.8,1]}
+          style={styles.container}
+          pointerEvents="box-none"
+        >
+    {/* // <View style={styles.container}> */}
 
       <FlatList
         data={wallpapers}
@@ -235,8 +245,9 @@ export default function WallpaperSection() {
             <Ionicons
               name="images-outline"
               size={42}
-              color="#777"
+              color={colors.brandSecondary}
             />
+
             <Text style={styles.emptyText}>
               No wallpapers available.
             </Text>
@@ -244,20 +255,23 @@ export default function WallpaperSection() {
         }
       />
 
-  <ConfirmationModal
-modalVisible={modalVisible}
-closeConfirmation={closeConfirmation}
-currentCoin={currentCoin}
+      <ConfirmationModal
+        modalVisible={modalVisible}
+        closeConfirmation={closeConfirmation}
+        currentCoin={currentCoin}
+        downloading={downloading}
+        downloadCost={downloadCost}
+        hasEnoughCoins={hasEnoughCoins}
+        remainingCoin={remainingCoin}
+        handleDownload={handleDownload}
+      />
 
-    downloading={downloading}
-    downloadCost={downloadCost }
-    hasEnoughCoins={ hasEnoughCoins }
-    remainingCoin={ remainingCoin }
-    handleDownload={ handleDownload }
+
+    {/* </View> */}
+  
+        </LinearGradient>
 
 
-  />
-    </View>
   );
 }
 
@@ -268,21 +282,13 @@ currentCoin={currentCoin}
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#101014",
-  },
-
-
-
-  coinBalance: {
-    color: "#FFE6A2",
-    fontSize: 15,
-    fontWeight: "800",
+    // backgroundColor: colors.brandTertiary,
   },
 
   content: {
-    paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 35,
+    paddingHorizontal: spacing.xl,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.xxxl,
   },
 
   row: {
@@ -297,11 +303,12 @@ const styles = StyleSheet.create({
   card: {
     width: "100%",
     height: ITEM_WIDTH * 1.65,
-    borderRadius: 23,
+    borderRadius: radius.xl,
     overflow: "hidden",
-    backgroundColor: "#25252B",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.12)",
+    borderColor: colors.border,
+    ...shadow.card,
   },
 
   image: {
@@ -328,12 +335,12 @@ const styles = StyleSheet.create({
   },
 
   cardInfo: {
-    padding: 12,
+    padding: spacing.md,
   },
 
   wallpaperTitle: {
-    color: "#FFF",
-    fontSize: 13,
+    color: colors.brandTextColor,
+    fontSize: font.sm,
     fontWeight: "800",
   },
 
@@ -341,43 +348,42 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginTop: 12,
+    marginTop: spacing.md,
   },
 
   priceGlass: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 5,
-    backgroundColor: "rgba(255,255,255,0.12)",
-    borderRadius: 20,
-    paddingHorizontal: 9,
-    paddingVertical: 6,
+    gap: spacing.xs,
+    backgroundColor: "rgba(255,255,255,0.16)",
+    borderRadius: radius.pill,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: spacing.xs,
   },
 
   priceText: {
-    color: "#FFE5A1",
-    fontSize: 12,
+    color: colors.brand,
+    fontSize: font.xs,
     fontWeight: "800",
   },
 
   downloadIcon: {
     width: 35,
     height: 35,
-    borderRadius: 18,
-    backgroundColor: "#FFD66B",
+    borderRadius: radius.pill,
+    backgroundColor: colors.brand,
     justifyContent: "center",
     alignItems: "center",
   },
 
   empty: {
-    padding: 40,
+    padding: spacing.xxxl,
     alignItems: "center",
-    gap: 12,
+    gap: spacing.md,
   },
 
   emptyText: {
-    color: "#AAA",
-    fontSize: 14,
+    color: colors.brandSecondary,
+    fontSize: font.sm,
   },
-
 });

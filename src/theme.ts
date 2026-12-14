@@ -64,10 +64,12 @@ export const theme = {
     sm: 6,
     md: 12,
     lg: 20,
+    xl: 24,
     pill: 999,
   },
 
   font: {
+    xs: 8,
     sm: 12,
     base: 14,
     lg: 16,
