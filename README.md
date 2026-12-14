@@ -2,8 +2,10 @@
 
 ### 🔴 🖼️ Screenshot
 
-<img height="480" src="assets/images/demo-category-page.jpg" />
-<img height="480" src="assets/images/demo-random-page.jpg.jpg" />
+<div style="display: flex; justify-content: space-around;">
+  <img src="assets/images/demo-category-page.jpg" style="width: 49%;"/>
+  <img src="assets/images/demo-random-page.jpg"  style="width: 49%;"/>
+</div>
 
 ### 🔴 📱 Android App
 
