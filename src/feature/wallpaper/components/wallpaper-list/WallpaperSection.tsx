@@ -26,10 +26,10 @@ import {
 } from "@/assets/script/wallpaperAssets";
 
 import { useCoinStore } from "../../store/coin.store";
-import { decryptWallpaper } from "../../utils/wallpaperCrypto";
 import { ConfirmationModal } from "./ConfirmationModal";
 import { BouncyButton } from "./BouncyButton";
 import { theme} from "@/src/theme";
+import { decryptWallpaper } from "@/src/utils/wallpaperCrypto";
 let { colors, radius, spacing, font, shadow ,} = theme
 
 const SCREEN_WIDTH = Dimensions.get("window").width;

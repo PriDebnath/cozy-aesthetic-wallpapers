@@ -37,13 +37,10 @@ import {
   LayoutListIcon,
   DicesIcon,
 } from "lucide-react-native";
-import CategorySection from "@/src/components/category/CategorySection";
-import WallpaperSection from "@/src/components/wallpaper-list/WallpaperSection";
-import CoinHeader from "@/src/components/header/CoinHeader";
-import { LinearGradient } from "expo-linear-gradient";
-import { theme } from "@/src/theme";
-import Tab, { TAB_HEIGHT, TAB_WIDTH } from "@/src/components/header/TabHeader";
-import TabHeader from "@/src/components/header/TabHeader";
+import CategorySection from "@/src/feature/wallpaper/components/category/CategorySection";
+import CoinHeader from "@/src/feature/wallpaper/components/header/CoinHeader";
+import TabHeader, { TAB_WIDTH } from "@/src/feature/wallpaper/components/header/TabHeader";
+import WallpaperSection from "@/src/feature/wallpaper/components/wallpaper-list/WallpaperSection";
 
 
 
@@ -65,7 +62,7 @@ export const pages = [
 export default function Index() {
   const layout = useWindowDimensions();
 
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(1);
 
   const pagerRef = useRef<PagerView>(null);
 
