@@ -14,6 +14,24 @@ import {
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useIconFonts } from "@/src/hooks/use-icon-fonts";
+import CategorySection from "@/src/feature/wallpaper/components/category/CategorySection";
+import WallpaperSection from "@/src/feature/wallpaper/components/wallpaper-list/WallpaperSection";
+import { LayoutListIcon, DicesIcon } from "lucide-react-native";
+
+
+export const pages = [
+  {
+    label: "Category",
+    icon: LayoutListIcon,
+    component: () => <CategorySection />
+  },
+  {
+    label: "Random",
+    icon: DicesIcon,
+    component: () => <WallpaperSection />
+  },
+
+];
 
 LogBox.ignoreAllLogs(true);
 

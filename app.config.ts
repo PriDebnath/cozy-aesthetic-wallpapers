@@ -13,7 +13,7 @@ export default {
     "slug": name,
     version: "1.1.1",
     orientation: "portrait",
-    icon: "./assets/images/pri.cropped.3.png",
+    icon: "./assets/images/pri.cropped.5.jpg",
     scheme:name,
     userInterfaceStyle: "automatic",
     newArchEnabled: true, // making it `false` cause error in CICD
@@ -25,7 +25,7 @@ export default {
     android: {
       // "googleServicesFile": "./google-services.json",
       adaptiveIcon: {
-        foregroundImage: "./assets/images/pri.cropped.3.png",
+        foregroundImage: "./assets/images/pri.cropped.5.jpg",
         backgroundColor: "#000000",
       },
       edgeToEdgeEnabled: true,
@@ -40,7 +40,7 @@ export default {
     web: {
       bundler: "metro",
       output: "single",
-      favicon: "./assets/images/pri.cropped.3.png",
+      favicon: "./assets/images/pri.cropped.5.jpg",
     },
 
     plugins: [
@@ -48,7 +48,7 @@ export default {
     [
         "expo-splash-screen",
         {
-          image: "./assets/images/pri.cropped.3.png",
+          image: "./assets/images/pri.cropped.5.jpg",
           imageWidth: 360,
           resizeMode: "cover",
           backgroundColor: "#ffffff",
@@ -84,7 +84,7 @@ export default {
       // [
       //      "expo-notifications",
       //   {
-      //     "icon":  "./assets/images/icon.png",
+      //     "icon":  "./assets/images/icon.jpg",
       //     "color": "#ffffff",
       //     "defaultChannel": "default",
       //     "sounds": [

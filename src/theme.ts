@@ -61,6 +61,7 @@ export const theme = {
   },
 
   radius: {
+    xs: 2,
     sm: 6,
     md: 12,
     lg: 20,

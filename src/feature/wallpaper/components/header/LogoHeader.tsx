@@ -7,6 +7,8 @@ import {
   Pressable,
   Linking,
   Alert,
+  Image,
+
 } from "react-native";
 
 import { Sparkles, X, ExternalLink, Globe, FolderGit2Icon, Mail, CircleLetterG } from "lucide-react-native";
@@ -14,6 +16,7 @@ import { Sparkles, X, ExternalLink, Globe, FolderGit2Icon, Mail, CircleLetterG }
 import { SwipeDrawer } from "@/src/components/drawer/SwipeDrawer";
 import { useSwipeDrawer } from "@/src/hooks/useSwipeDrawer";
 import { theme } from "@/src/theme";
+let logoSource  =require("../../../../../assets/images/brand/in-app-logo.jpg")
 
 const { colors, radius, spacing, font } = theme;
 
@@ -42,11 +45,17 @@ export default function LogoHeader() {
           pressed && styles.pressed,
         ]}
       >
-        <Sparkles
-          size={23}
-          color={colors.onBrandPrimary}
-          strokeWidth={2.3}
-        />
+   
+            <Image
+                  source={logoSource}
+             
+                  style={{
+    width: "100%",
+    height: "100%",
+    borderRadius:100,
+  }}
+                  resizeMode="cover"
+                />
       </Pressable>
 
       {/* Left drawer */}
@@ -70,11 +79,16 @@ export default function LogoHeader() {
           {/* App branding */}
           <View style={styles.brandSection}>
             <View style={styles.largeLogo}>
-              <Sparkles
-                size={34}
-                color={colors.onBrandPrimary}
-                strokeWidth={2.2}
-              />
+                <Image
+                  source={logoSource}
+          
+                  style={{
+    width: "100%",
+    height: "100%",
+    borderRadius:100,
+  }}
+                  resizeMode="cover"
+                />
             </View>
 
             <Text style={styles.appName}>Cozy Wallpaper</Text>
@@ -168,12 +182,14 @@ const styles = StyleSheet.create({
   },
 
   largeLogo: {
-    width: 76,
-    height: 76,
-    borderRadius: radius.xl,
+    width: 120,
+    height: 120,
+    borderRadius: 100,
+    borderColor:colors.brandPrimary,
     backgroundColor: colors.brandPrimary,
     justifyContent: "center",
     alignItems: "center",
+    borderWidth:radius.xs,
     marginBottom: spacing.md,
   },
 

@@ -65,4 +65,4 @@ export const wallpaperAssets: Wallpaper[] = [
   },
 ]
 
-console.log({ wallpaperAssets });
+// console.log({ wallpaperAssets });

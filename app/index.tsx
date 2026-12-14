@@ -42,22 +42,9 @@ import CoinHeader from "@/src/feature/wallpaper/components/header/CoinHeader";
 import TabHeader, { TAB_WIDTH } from "@/src/feature/wallpaper/components/header/TabHeader";
 import WallpaperSection from "@/src/feature/wallpaper/components/wallpaper-list/WallpaperSection";
 import Header from "@/src/feature/wallpaper/components/header/Header";
+import { pages } from "./_layout";
 
 
-
-export const pages = [
-  {
-    label: "Category",
-    icon: LayoutListIcon,
-    component: () => <CategorySection />
-  },
-  {
-    label: "Random",
-    icon: DicesIcon,
-    component: () => <WallpaperSection />
-  },
-
-];
 
 
 export default function Index() {

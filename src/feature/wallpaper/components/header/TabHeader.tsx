@@ -1,5 +1,6 @@
 
-import { pages } from "@/app";
+// import { pages } from "@/app";
+import { pages } from "@/app/_layout";
 import { theme } from "@/src/theme";
 import { LinearGradient } from "expo-linear-gradient";
 import {
