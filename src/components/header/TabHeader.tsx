@@ -191,7 +191,7 @@ function CategoryTab({
 }: CategoryTabProps) {
   const Icon = pages[index].icon;
 
-  const labelWidths = [20, 43, 36, 44, 54];
+  const labelWidths = [48, 40,];
 
   const labelStyle = useAnimatedStyle(() => {
     const width = interpolate(

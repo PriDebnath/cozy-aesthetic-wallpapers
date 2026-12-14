@@ -2,7 +2,8 @@
 
 ### 🔴 🖼️ Screenshot
 
-<img height="480" src="assets/images/demo.png" />
+<img height="480" src="assets/images/demo-category-page.jpg" />
+<img height="480" src="assets/images/demo-random-page.jpg.jpg" />
 
 ### 🔴 📱 Android App
 
